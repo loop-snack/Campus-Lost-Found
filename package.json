@@ -4,7 +4,8 @@
   "description": "A responsive campus platform for reporting and finding lost belongings.",
   "main": "script.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
