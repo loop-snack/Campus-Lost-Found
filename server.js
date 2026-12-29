@@ -54,6 +54,13 @@ app.post("/api/reports", (req, res) => {
 
 // Update a report
 app.put("/api/reports/:id", (req, res) => {
+    const current = readReports().find(r => String(r.id) === req.params.id);
+    if (!current) return res.status(404).json({ error: "Report not found." });
+
+    const validationError = validateReport({ ...current, ...req.body });
+    if (validationError) {
+        return res.status(400).json({ error: validationError });
+    }
     const reports = readReports();
     const index = reports.findIndex(r => String(r.id) === req.params.id);
 
@@ -192,4 +199,5 @@ app.get("/api/reports/filter", (req, res) => {
 
     res.json(reports);
 });
+
 
