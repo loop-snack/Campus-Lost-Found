@@ -78,3 +78,15 @@ $("item-form").addEventListener("submit",e=>{
 $("search").addEventListener("input",render);
 $("filter").addEventListener("change",render);
 render();
+
+// Export all campus reports as a JSON backup
+function exportReports() {
+    const data = localStorage.getItem("campusReports") || "[]";
+    const blob = new Blob([data], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "campus-reports-backup.json";
+    link.click();
+    URL.revokeObjectURL(url);
+}
