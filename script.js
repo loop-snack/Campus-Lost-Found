@@ -1,50 +1,80 @@
-let reports = JSON.parse(localStorage.getItem("campusReports")) || [];
-const form = document.getElementById("item-form");
-const items = document.getElementById("items");
-const search = document.getElementById("search");
+let reports=JSON.parse(localStorage.getItem("campusReports"))||[];
+const $=id=>document.getElementById(id);
+let editingId=null;
 
 function save(){
  localStorage.setItem("campusReports",JSON.stringify(reports));
  render();
 }
 function render(){
- items.innerHTML="";
- const query=search.value.toLowerCase();
+ $("total").textContent=reports.length;
+ $("lost").textContent=reports.filter(r=>r.type==="Lost").length;
+ $("found").textContent=reports.filter(r=>r.type==="Found").length;
+ $("items").innerHTML="";
+ const q=$("search").value.toLowerCase();
+ const f=$("filter").value;
  const filtered=reports.filter(r=>
-  (r.name+" "+r.location+" "+r.description+" "+r.type).toLowerCase().includes(query)
+  (f==="All"||r.type===f)&&
+  [r.name,r.location,r.description,r.category].join(" ").toLowerCase().includes(q)
  );
  if(!filtered.length){
-  items.innerHTML='<p class="empty">No matching reports yet.</p>';
+  $("items").innerHTML="<p>No matching reports found.</p>";
   return;
  }
  filtered.forEach(r=>{
-  const card=document.createElement("div");
+  const card=document.createElement("article");
   card.className="item";
-  const heading=document.createElement("h3");
-  heading.textContent=r.name;
+  const title=document.createElement("h3");
+  title.textContent=r.name;
   const tag=document.createElement("p");
   tag.className="tag";
-  tag.textContent=r.type+" • "+r.location;
+  tag.textContent=r.type+" • "+r.category+" • "+r.location;
   const desc=document.createElement("p");
   desc.textContent=r.description;
+  const date=document.createElement("small");
+  date.textContent="Reported: "+r.date;
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>{
+   $("item-name").value=r.name;
+   $("item-type").value=r.type;
+   $("category").value=r.category;
+   $("item-location").value=r.location;
+   $("item-description").value=r.description;
+   editingId=r.id;
+   window.scrollTo({top:0,behavior:"smooth"});
+  };
   const del=document.createElement("button");
   del.textContent="Delete";
-  del.onclick=()=>{reports=reports.filter(x=>x.id!==r.id);save();};
-  card.append(heading,tag,desc,del);
-  items.append(card);
+  del.onclick=()=>{
+   if(confirm("Delete this report?")){
+    reports=reports.filter(x=>x.id!==r.id);
+    save();
+   }
+  };
+  card.append(title,tag,desc,date,edit,del);
+  $("items").append(card);
  });
 }
-form.addEventListener("submit",e=>{
+$("item-form").addEventListener("submit",e=>{
  e.preventDefault();
- reports.unshift({
-  id:Date.now(),
-  name:document.getElementById("item-name").value.trim(),
-  type:document.getElementById("item-type").value,
-  location:document.getElementById("item-location").value.trim(),
-  description:document.getElementById("item-description").value.trim()
- });
- form.reset();
+ const data={
+  name:$("item-name").value.trim(),
+  type:$("item-type").value,
+  category:$("category").value,
+  location:$("item-location").value.trim(),
+  description:$("item-description").value.trim()
+ };
+ if(!data.name||!data.location||!data.description)return;
+ if(editingId!==null){
+  reports=reports.map(r=>r.id===editingId?{...r,...data}:r);
+  editingId=null;
+ }else{
+  reports.unshift({...data,id:Date.now(),date:new Date().toLocaleString()});
+ }
+ $("item-form").reset();
  save();
 });
-search.addEventListener("input",render);
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
 render();
