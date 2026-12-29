@@ -200,3 +200,17 @@ function getReportActivitySummary(reports) {
 function getReportSearchSuggestions(reports) {
     return [...new Set(reports.map(r => r.category).filter(Boolean))];
 }
+function getLostReports(reports) {
+    return reports.filter(r => r.type === "Lost");
+}
+
+function getFoundReports(reports) {
+    return reports.filter(r => r.type === "Found");
+}
+
+function getReportsByDateRange(reports, start, end) {
+    return reports.filter(r => {
+        const date = new Date(r.date);
+        return date >= new Date(start) && date <= new Date(end);
+    });
+}
