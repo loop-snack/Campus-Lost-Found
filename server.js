@@ -1,4 +1,5 @@
-﻿const express = require("express");
+﻿const { validateReport } = require("./validation");
+const express = require("express");
 const fs = require("fs");
 const path = require("path");
 
@@ -29,6 +30,10 @@ app.get("/api/reports", (req, res) => {
 
 // Add a report
 app.post("/api/reports", (req, res) => {
+    const validationError = validateReport(req.body);
+    if (validationError) {
+        return res.status(400).json({ error: validationError });
+    }
     const { name, type, category, location, description } = req.body;
 
     if (!name || !type || !category || !location || !description) {
@@ -187,3 +192,4 @@ app.get("/api/reports/filter", (req, res) => {
 
     res.json(reports);
 });
+
