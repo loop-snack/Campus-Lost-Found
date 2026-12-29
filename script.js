@@ -278,3 +278,24 @@ async function updateReportStatus(id, status) {
 if (typeof window !== "undefined") {
     window.updateReportStatus = updateReportStatus;
 }
+async function loadFilteredReports(status = "", type = "") {
+    const params = new URLSearchParams();
+
+    if (status) params.set("status", status);
+    if (type) params.set("type", type);
+
+    try {
+        const response = await fetch("/api/reports/filter?" + params);
+
+        if (!response.ok) throw new Error("Report filtering failed.");
+
+        return await response.json();
+    } catch (error) {
+        console.error(error.message);
+        return [];
+    }
+}
+
+if (typeof window !== "undefined") {
+    window.loadFilteredReports = loadFilteredReports;
+}
