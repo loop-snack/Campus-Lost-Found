@@ -239,3 +239,20 @@ function getReportDashboardData(reports) {
         locations: getReportLocationCounts(reports)
     };
 }
+function isValidReportDate(date) {
+    return !Number.isNaN(new Date(date).getTime());
+}
+
+function getReportsByMonth(reports, month, year) {
+    return reports.filter(report => {
+        const date = new Date(report.date);
+        return date.getMonth() === month &&
+            date.getFullYear() === year;
+    });
+}
+
+function getReportsByYear(reports, year) {
+    return reports.filter(report =>
+        new Date(report.date).getFullYear() === year
+    );
+}
