@@ -1,0 +1,78 @@
+﻿const express = require("express");
+const fs = require("fs");
+const path = require("path");
+
+const app = express();
+const PORT = 3000;
+const dataDir = path.join(__dirname, "data");
+const dataFile = path.join(dataDir, "reports.json");
+
+if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
+if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, "[]");
+
+app.use(express.json());
+app.use(express.static(__dirname));
+
+function readReports() {
+    return JSON.parse(fs.readFileSync(dataFile, "utf8"));
+}
+
+function writeReports(reports) {
+    fs.writeFileSync(dataFile, JSON.stringify(reports, null, 2));
+}
+
+// Get all reports
+app.get("/api/reports", (req, res) => {
+    res.json(readReports());
+});
+
+// Add a report
+app.post("/api/reports", (req, res) => {
+    const { name, type, category, location, description } = req.body;
+
+    if (!name || !type || !category || !location || !description) {
+        return res.status(400).json({ error: "All fields are required." });
+    }
+
+    const reports = readReports();
+    const report = {
+        id: Date.now(),
+        name, type, category, location, description,
+        date: new Date().toLocaleString()
+    };
+
+    reports.unshift(report);
+    writeReports(reports);
+    res.status(201).json(report);
+});
+
+// Update a report
+app.put("/api/reports/:id", (req, res) => {
+    const reports = readReports();
+    const index = reports.findIndex(r => String(r.id) === req.params.id);
+
+    if (index === -1) {
+        return res.status(404).json({ error: "Report not found." });
+    }
+
+    reports[index] = { ...reports[index], ...req.body, id: reports[index].id };
+    writeReports(reports);
+    res.json(reports[index]);
+});
+
+// Delete a report
+app.delete("/api/reports/:id", (req, res) => {
+    const reports = readReports();
+    const updated = reports.filter(r => String(r.id) !== req.params.id);
+
+    if (updated.length === reports.length) {
+        return res.status(404).json({ error: "Report not found." });
+    }
+
+    writeReports(updated);
+    res.json({ message: "Report deleted successfully." });
+});
+
+app.listen(PORT, () => {
+    console.log(`Campus Lost & Found running at http://localhost:${PORT}`);
+});
