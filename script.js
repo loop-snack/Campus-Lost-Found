@@ -253,3 +253,28 @@ async function searchReportsFromBackend(keyword) {
 if (typeof window !== "undefined") {
     window.searchReportsFromBackend = searchReportsFromBackend;
 }
+async function updateReportStatus(id, status) {
+    try {
+        const response = await fetch(`/api/reports/${id}/status`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Status update failed.");
+        }
+
+        await loadReports();
+        return result;
+    } catch (error) {
+        console.error("Unable to update report:", error.message);
+        return null;
+    }
+}
+
+if (typeof window !== "undefined") {
+    window.updateReportStatus = updateReportStatus;
+}
