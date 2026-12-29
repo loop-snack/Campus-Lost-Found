@@ -162,3 +162,21 @@ function getReportCountByType(reports) {
         found: reports.filter(r => r.type === "Found").length
     };
 }
+function exportReportSummary(reports) {
+    return {
+        generatedAt: new Date().toISOString(),
+        totalReports: reports.length,
+        lostReports: reports.filter(r => r.type === "Lost").length,
+        foundReports: reports.filter(r => r.type === "Found").length
+    };
+}
+
+function getReportsMissingDetails(reports) {
+    return reports.filter(r =>
+        !r.name || !r.location || !r.description
+    );
+}
+
+function getReportCategoriesSummary(reports) {
+    return getCategoryStatistics(reports);
+}
