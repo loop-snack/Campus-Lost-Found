@@ -99,3 +99,12 @@ function getReportStatistics() {
         found: reports.filter(r => r.type === "Found").length
     };
 }
+
+// Calculate statistics for campus reports
+function getReportStatistics() {
+    return {
+        total: reports.length,
+        lost: reports.filter(r => r.type === "Lost").length,
+        found: reports.filter(r => r.type === "Found").length
+    };
+}
