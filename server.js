@@ -76,3 +76,24 @@ app.delete("/api/reports/:id", (req, res) => {
 app.listen(PORT, () => {
     console.log(`Campus Lost & Found running at http://localhost:${PORT}`);
 });
+function readReports() {
+    try {
+        const data = fs.readFileSync(dataFile, "utf8");
+        const reports = JSON.parse(data);
+        return Array.isArray(reports) ? reports : [];
+    } catch (error) {
+        console.error("Unable to read reports:", error.message);
+        return [];
+    }
+}
+
+function writeReports(reports) {
+    fs.writeFileSync(dataFile, JSON.stringify(reports, null, 2));
+}
+
+app.get("/api/health", (req, res) => {
+    res.json({
+        status: "ok",
+        service: "Campus Lost & Found API"
+    });
+});
