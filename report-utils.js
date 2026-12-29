@@ -214,3 +214,28 @@ function getReportsByDateRange(reports, start, end) {
         return date >= new Date(start) && date <= new Date(end);
     });
 }
+function getReportCategoryCounts(reports) {
+    return reports.reduce((counts, report) => {
+        const category = report.category || "Other";
+        counts[category] = (counts[category] || 0) + 1;
+        return counts;
+    }, {});
+}
+
+function getReportLocationCounts(reports) {
+    return reports.reduce((counts, report) => {
+        const location = report.location || "Unknown";
+        counts[location] = (counts[location] || 0) + 1;
+        return counts;
+    }, {});
+}
+
+function getReportDashboardData(reports) {
+    return {
+        total: reports.length,
+        lost: getLostReports(reports).length,
+        found: getFoundReports(reports).length,
+        categories: getReportCategoryCounts(reports),
+        locations: getReportLocationCounts(reports)
+    };
+}
