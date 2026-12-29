@@ -147,3 +147,27 @@ app.get("/api/search", (req, res) => {
 
     res.json(results);
 });
+app.patch("/api/reports/:id/status", (req, res) => {
+    const { status } = req.body || {};
+    const allowed = ["Open", "Resolved"];
+
+    if (!allowed.includes(status)) {
+        return res.status(400).json({
+            error: "Status must be Open or Resolved."
+        });
+    }
+
+    const reports = readReports();
+    const index = reports.findIndex(
+        report => String(report.id) === req.params.id
+    );
+
+    if (index === -1) {
+        return res.status(404).json({ error: "Report not found." });
+    }
+
+    reports[index].status = status;
+    writeReports(reports);
+
+    res.json(reports[index]);
+});
