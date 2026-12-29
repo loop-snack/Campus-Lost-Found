@@ -142,3 +142,23 @@ function getReportsSortedByLocation(reports) {
 function getUniqueReportCategories(reports) {
     return [...new Set(reports.map(r => r.category))];
 }
+function getReportTypePercentage(reports, type) {
+    if (!reports.length) return 0;
+
+    return Math.round(
+        reports.filter(r => r.type === type).length / reports.length * 100
+    );
+}
+
+function getReportsWithDescription(reports) {
+    return reports.filter(r =>
+        r.description && r.description.trim().length > 0
+    );
+}
+
+function getReportCountByType(reports) {
+    return {
+        lost: reports.filter(r => r.type === "Lost").length,
+        found: reports.filter(r => r.type === "Found").length
+    };
+}
