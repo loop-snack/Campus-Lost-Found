@@ -163,3 +163,19 @@ loadReports().catch(error => {
     console.error(error);
     $("items").textContent = "Could not connect to the backend. Please start the server.";
 });
+async function checkBackendConnection() {
+    try {
+        const response = await fetch("/api/health");
+
+        if (!response.ok) {
+            throw new Error("Backend health check failed.");
+        }
+
+        const result = await response.json();
+        console.log("Backend connected:", result.status);
+        return true;
+    } catch (error) {
+        console.error("Backend connection error:", error.message);
+        return false;
+    }
+}
