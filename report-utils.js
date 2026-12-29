@@ -294,3 +294,23 @@ function validateReportFields(report) {
 
     return errors;
 }
+function getReportsSortedByDate(reports, newestFirst = true) {
+    return [...reports].sort((a, b) =>
+        newestFirst
+            ? new Date(b.date) - new Date(a.date)
+            : new Date(a.date) - new Date(b.date)
+    );
+}
+
+function getReportsByTypeAndCategory(reports, type, category) {
+    return reports.filter(report =>
+        report.type === type && report.category === category
+    );
+}
+
+function getReportLocationsSummary(reports) {
+    return getUniqueReportLocations(reports).map(location => ({
+        location,
+        count: reports.filter(r => r.location === location).length
+    }));
+}
