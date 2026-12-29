@@ -127,3 +127,18 @@ function getReportResolutionRate(reports) {
         getResolvedReports(reports).length / reports.length * 100
     );
 }
+function getReportsSortedByName(reports) {
+    return [...reports].sort((a, b) =>
+        a.name.localeCompare(b.name)
+    );
+}
+
+function getReportsSortedByLocation(reports) {
+    return [...reports].sort((a, b) =>
+        a.location.localeCompare(b.location)
+    );
+}
+
+function getUniqueReportCategories(reports) {
+    return [...new Set(reports.map(r => r.category))];
+}
