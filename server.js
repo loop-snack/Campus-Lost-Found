@@ -11,6 +11,7 @@ if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
 if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, "[]");
 
 app.use(express.json());
+app.use("/data", (req, res) => res.sendStatus(404));
 app.use(express.static(__dirname));
 
 function readReports() {
@@ -115,3 +116,4 @@ app.get("/api/statistics", (req, res) => {
         res.status(500).json({ error: "Unable to calculate statistics." });
     }
 });
+
