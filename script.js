@@ -233,3 +233,23 @@ function getReportSearchSuggestions(reports, keyword) {
 if (typeof window !== "undefined") {
     window.getReportSearchSuggestions = getReportSearchSuggestions;
 }
+async function searchReportsFromBackend(keyword) {
+    try {
+        const response = await fetch(
+            "/api/search?q=" + encodeURIComponent(keyword)
+        );
+
+        if (!response.ok) {
+            throw new Error("Search request failed.");
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Backend search error:", error.message);
+        return [];
+    }
+}
+
+if (typeof window !== "undefined") {
+    window.searchReportsFromBackend = searchReportsFromBackend;
+}
