@@ -179,3 +179,12 @@ async function checkBackendConnection() {
         return false;
     }
 }
+document.addEventListener("DOMContentLoaded", async () => {
+    if (typeof checkBackendConnection === "function") {
+        const connected = await checkBackendConnection();
+
+        if (!connected) {
+            console.error("Campus Lost & Found backend is unavailable.");
+        }
+    }
+});
