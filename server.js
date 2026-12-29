@@ -130,3 +130,20 @@ app.use((err, req, res, next) => {
         error: "An unexpected server error occurred."
     });
 });
+app.get("/api/search", (req, res) => {
+    const keyword = String(req.query.q || "").trim().toLowerCase();
+
+    if (!keyword) {
+        return res.json([]);
+    }
+
+    const results = readReports().filter(report =>
+        [report.name, report.category, report.location, report.description]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(keyword)
+    );
+
+    res.json(results);
+});
