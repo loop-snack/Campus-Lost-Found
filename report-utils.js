@@ -74,3 +74,33 @@ function getLostFoundRatio(reports) {
 
     return { lost, found };
 }
+function getReportsByKeyword(reports, keyword) {
+    const q = keyword.trim().toLowerCase();
+    return reports.filter(report =>
+        [report.name, report.description, report.location]
+            .join(" ").toLowerCase().includes(q)
+    );
+}
+
+function getReportsByDate(reports, date) {
+    return reports.filter(report =>
+        new Date(report.date).toDateString() ===
+        new Date(date).toDateString()
+    );
+}
+
+function getReportCountByLocation(reports) {
+    return reports.reduce((result, report) => {
+        result[report.location] = (result[report.location] || 0) + 1;
+        return result;
+    }, {});
+}
+
+function getReportSummary(reports) {
+    return {
+        total: reports.length,
+        lost: reports.filter(r => r.type === "Lost").length,
+        found: reports.filter(r => r.type === "Found").length,
+        categories: getCategoryStatistics(reports)
+    };
+}
