@@ -171,3 +171,19 @@ app.patch("/api/reports/:id/status", (req, res) => {
 
     res.json(reports[index]);
 });
+app.get("/api/reports/filter", (req, res) => {
+    const status = String(req.query.status || "").trim();
+    const type = String(req.query.type || "").trim();
+
+    let reports = readReports();
+
+    if (status) {
+        reports = reports.filter(r => (r.status || "Open") === status);
+    }
+
+    if (type) {
+        reports = reports.filter(r => r.type === type);
+    }
+
+    res.json(reports);
+});
