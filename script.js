@@ -218,3 +218,18 @@ if (document.readyState === "loading") {
 } else {
     loadBackendStatistics();
 }
+function getReportSearchSuggestions(reports, keyword) {
+    if (!keyword || !keyword.trim()) return [];
+
+    const query = keyword.toLowerCase();
+
+    return [...new Set(
+        reports
+            .map(report => report.name)
+            .filter(name => name && name.toLowerCase().includes(query))
+    )].slice(0, 5);
+}
+
+if (typeof window !== "undefined") {
+    window.getReportSearchSuggestions = getReportSearchSuggestions;
+}
