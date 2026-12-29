@@ -1,8 +1,7 @@
-﻿# Contributing to Campus Lost & Found
+﻿# Campus Lost & Found - Contribution Guidelines
 
-1. Keep frontend and backend responsibilities separate.
-2. Validate incoming API data.
-3. Handle API errors gracefully.
-4. Keep report storage consistent.
-5. Document new API endpoints.
-6. Test API functionality before deployment.
+1. Validate all incoming report data.
+2. Keep API responses consistent.
+3. Do not commit private credentials.
+4. Test backend changes before pushing.
+5. Keep frontend and backend documentation updated.
