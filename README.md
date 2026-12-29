@@ -1,15 +1,19 @@
 # Campus Lost & Found
 
-A simple campus lost-and-found web application.
+A responsive campus platform for reporting and finding lost belongings.
 
 ## Features
-- Report lost or found items
-- Search reports
-- Delete reports
-- Save reports using browser LocalStorage
+- Report lost and found items.
+- Categorise items.
+- Search and filter reports.
+- Edit and delete reports.
+- Dashboard statistics.
+- Automatic report timestamps.
+- Browser LocalStorage persistence.
+- Responsive layout and form validation.
 
 ## Technologies
-HTML, CSS and JavaScript
+HTML5, CSS3, JavaScript and LocalStorage.
 
 ## Run
-Open index.html in a browser.
+Open `index.html` in your browser.
