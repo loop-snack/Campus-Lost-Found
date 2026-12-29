@@ -256,3 +256,22 @@ function getReportsByYear(reports, year) {
         new Date(report.date).getFullYear() === year
     );
 }
+function getUniqueReportLocations(reports) {
+    return [...new Set(reports.map(r => r.location).filter(Boolean))];
+}
+
+function getReportsByName(reports, name) {
+    const query = name.toLowerCase();
+
+    return reports.filter(report =>
+        report.name.toLowerCase().includes(query)
+    );
+}
+
+function getReportCategoryPercentage(reports, category) {
+    if (!reports.length) return 0;
+
+    const count = reports.filter(r => r.category === category).length;
+
+    return Math.round(count / reports.length * 100);
+}
