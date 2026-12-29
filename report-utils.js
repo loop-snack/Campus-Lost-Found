@@ -180,3 +180,23 @@ function getReportsMissingDetails(reports) {
 function getReportCategoriesSummary(reports) {
     return getCategoryStatistics(reports);
 }
+function getReportsCreatedToday(reports) {
+    const today = new Date().toDateString();
+
+    return reports.filter(r =>
+        new Date(r.date).toDateString() === today
+    );
+}
+
+function getReportActivitySummary(reports) {
+    return {
+        today: getReportsCreatedToday(reports).length,
+        total: reports.length,
+        lost: reports.filter(r => r.type === "Lost").length,
+        found: reports.filter(r => r.type === "Found").length
+    };
+}
+
+function getReportSearchSuggestions(reports) {
+    return [...new Set(reports.map(r => r.category).filter(Boolean))];
+}
