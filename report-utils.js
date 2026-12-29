@@ -104,3 +104,26 @@ function getReportSummary(reports) {
         categories: getCategoryStatistics(reports)
     };
 }
+function validateReportUpdate(data) {
+    const required = ["name", "type", "category", "location", "description"];
+    return required.every(field =>
+        typeof data[field] === "string" && data[field].trim().length > 0
+    );
+}
+
+function getReportsNeedingAttention(reports) {
+    return reports.filter(report =>
+        report.type === "Lost" && report.status !== "Resolved"
+    );
+}
+
+function getResolvedReports(reports) {
+    return reports.filter(report => report.status === "Resolved");
+}
+
+function getReportResolutionRate(reports) {
+    if (!reports.length) return 0;
+    return Math.round(
+        getResolvedReports(reports).length / reports.length * 100
+    );
+}
