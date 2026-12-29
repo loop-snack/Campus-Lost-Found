@@ -97,3 +97,21 @@ app.get("/api/health", (req, res) => {
         service: "Campus Lost & Found API"
     });
 });
+app.get("/api/statistics", (req, res) => {
+    try {
+        const reports = readReports();
+
+        const lost = reports.filter(r => r.type === "Lost").length;
+        const found = reports.filter(r => r.type === "Found").length;
+
+        res.json({
+            total: reports.length,
+            lost,
+            found,
+            categories: [...new Set(reports.map(r => r.category).filter(Boolean))]
+        });
+    } catch (error) {
+        console.error("Statistics error:", error.message);
+        res.status(500).json({ error: "Unable to calculate statistics." });
+    }
+});
