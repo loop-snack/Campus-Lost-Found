@@ -90,3 +90,12 @@ function exportReports() {
     link.click();
     URL.revokeObjectURL(url);
 }
+
+// Calculate statistics for campus reports
+function getReportStatistics() {
+    return {
+        total: reports.length,
+        lost: reports.filter(r => r.type === "Lost").length,
+        found: reports.filter(r => r.type === "Found").length
+    };
+}
