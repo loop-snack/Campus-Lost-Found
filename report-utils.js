@@ -275,3 +275,22 @@ function getReportCategoryPercentage(reports, category) {
 
     return Math.round(count / reports.length * 100);
 }
+function validateReportFields(report) {
+    const errors = [];
+
+    if (!report || typeof report !== "object") {
+        return ["Report must be an object."];
+    }
+
+    for (const field of ["name", "type", "category", "location", "description"]) {
+        if (typeof report[field] !== "string" || !report[field].trim()) {
+            errors.push(field + " is required.");
+        }
+    }
+
+    if (report.type && !["Lost", "Found"].includes(report.type)) {
+        errors.push("Type must be Lost or Found.");
+    }
+
+    return errors;
+}
