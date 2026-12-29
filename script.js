@@ -188,3 +188,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 });
+async function loadBackendStatistics() {
+    try {
+        const response = await fetch("/api/statistics");
+
+        if (!response.ok) {
+            throw new Error("Could not load report statistics.");
+        }
+
+        const stats = await response.json();
+
+        const total = document.getElementById("total");
+        const lost = document.getElementById("lost");
+        const found = document.getElementById("found");
+
+        if (total) total.textContent = stats.total;
+        if (lost) lost.textContent = stats.lost;
+        if (found) found.textContent = stats.found;
+
+        return stats;
+    } catch (error) {
+        console.error("Statistics loading failed:", error.message);
+        return null;
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadBackendStatistics);
+} else {
+    loadBackendStatistics();
+}
