@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -43,5 +43,17 @@
 </section>
 </main>
 <script src="script.js"></script>
+<section id="reportManagementControls">
+    <h3>Report Management</h3>
+    <label for="reportStatusFilter">Status:</label>
+    <select id="reportStatusFilter">
+        <option value="">All reports</option>
+        <option value="Open">Open</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+    <input id="backendReportSearch" type="search" placeholder="Search reports">
+    <div id="backendSearchResults"></div>
+</section>
 </body>
 </html>
+
